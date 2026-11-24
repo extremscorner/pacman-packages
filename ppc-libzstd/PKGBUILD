@@ -2,8 +2,8 @@
 
 _pkgname=zstd
 pkgname="ppc-lib${_pkgname}"
-pkgver=1.5.7
-pkgrel=9
+pkgver=1.6.0
+pkgrel=1
 pkgdesc='Zstandard - Fast real-time compression algorithm.'
 arch=('any')
 url='https://github.com/facebook/zstd'
@@ -17,8 +17,8 @@ replaces=("ppc-${_pkgname}")
 options=(!strip libtool staticlibs)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 		"${_pkgname}-${pkgver}.patch")
-sha256sums=('37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3'
-			'42eb0d49a01cab8cefcc4972a334c550a9572e1feee985baaa9af113d98a2425')
+sha256sums=('289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e'
+			'fb3e811f9a9872a6d8a22263c6c82068df0cabe37d1aacb616e9a47a3d460f51')
 
 prepare() {
 	patch -Np 0 -i "${_pkgname}-${pkgver}.patch"
