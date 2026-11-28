@@ -1,0 +1,35 @@
+# Maintainer: Extrems <extrems@extremscorner.org>
+
+_pkgname=newlib
+pkgname="devkitppc-${_pkgname}-git"
+pkgver=r22464.57bd8e1
+pkgrel=1
+pkgdesc='C standard library implementation intended for use on embedded systems.'
+arch=('any')
+url='https://github.com/extremscorner/newlib'
+groups=('gamecube-dev' 'wii-dev' 'wiiu-dev')
+depends=('devkitPPC')
+makedepends=('git')
+provides=("devkitppc-${_pkgname}=4.6.0.20260123-5")
+conflicts=("devkitppc-${_pkgname}")
+options=(!strip libtool staticlibs)
+source=("git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+	cd "${srcdir}/${_pkgname}"
+	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+	cd "${srcdir}/${_pkgname}"
+	export CFLAGS_FOR_TARGET='-g -O2 -ffunction-sections -fdata-sections -DCUSTOM_MALLOC_LOCK'
+	export PATH="${DEVKITPPC}/bin:${PATH}"
+	./configure --prefix="${DEVKITPPC}" --target=powerpc-eabi --enable-newlib-register-fini --enable-newlib-mb --disable-newlib-wide-orient
+	make
+}
+
+package() {
+	cd "${srcdir}/${_pkgname}"
+	DESTDIR="${pkgdir}" make install
+}
