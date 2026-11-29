@@ -2,7 +2,7 @@
 
 _pkgname=sh4zam
 pkgname="ppc-${_pkgname}"
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Fast linear algebra and math library for the Hitachi SuperH4 Processor.'
 arch=('any')
@@ -12,8 +12,8 @@ groups=('ppc-portlibs')
 depends=('devkitPPC')
 makedepends=('cmake' 'git' 'libogc2-dkp-toolchain-vars')
 options=(!strip libtool staticlibs)
-source=("git+${url}.git#commit=70dbb177b20c1734fbe4f97df0f8c6ec87a8e8d3")
-sha256sums=('58e8a27ebc56f2ba1d01bd415f9cebdd8000023997401b4e03053e9f605c8ce9')
+source=("git+${url}.git#tag=v${pkgver}")
+sha256sums=('590f65189ffcb67d0dfe5ede9d5144b99ffa860d11166a45cbc2123fa2d1becd')
 
 pkgver() {
 	cd "${srcdir}/${_pkgname}"
