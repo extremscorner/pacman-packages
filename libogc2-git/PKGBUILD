@@ -2,7 +2,7 @@
 
 _pkgname=libogc2
 pkgname=(${_pkgname}{,-docs}-git)
-pkgver=r2491.171fed5
+pkgver=r2504.831e0ba
 pkgrel=1
 pkgdesc='C library for GameCube and Wii targeting devkitPPC.'
 arch=('any')
@@ -11,6 +11,8 @@ license=('custom')
 groups=('gamecube-dev' 'wii-dev')
 depends=('devkitPPC>=r49' 'gamecube-tools' 'ppc-libmad')
 makedepends=('doxygen' 'git')
+optdepends=('devkitppc-newlib-git: libc improvements'
+			'gamecube-tools-git: tooling improvements')
 options=(!strip libtool staticlibs)
 source=("git+${url}.git")
 sha256sums=('SKIP')
@@ -27,7 +29,7 @@ build() {
 }
 
 package_libogc2-git() {
-	optdepends=(${_pkgname}{-docs-git,-examples})
+	optdepends+=(${_pkgname}{-docs-git,-examples})
 	provides=("${_pkgname}")
 	conflicts=("${_pkgname}")
 
