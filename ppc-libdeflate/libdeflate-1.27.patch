@@ -1,6 +1,6 @@
---- libdeflate-1.26/common_defs.h.orig	2026-08-22 16:05:42.000000000 +0000
-+++ libdeflate-1.26/common_defs.h	2026-08-22 16:05:42.000000000 +0000
-@@ -65,6 +65,8 @@
+--- libdeflate-1.27/common_defs.h.orig	2026-12-01 06:44:14.000000000 +0000
++++ libdeflate-1.27/common_defs.h	2026-12-01 06:44:14.000000000 +0000
+@@ -66,6 +66,8 @@
  #undef ARCH_X86_32
  #undef ARCH_ARM64
  #undef ARCH_ARM32
@@ -9,7 +9,7 @@
  #undef ARCH_RISCV
  #ifdef _MSC_VER
     /* Way too many things are broken in ARM64EC to pretend that it is x86_64. */
-@@ -86,6 +88,10 @@
+@@ -87,6 +89,10 @@
  #    define ARCH_ARM64
  #  elif defined(__arm__)
  #    define ARCH_ARM32
@@ -20,7 +20,7 @@
  #  elif defined(__riscv)
  #    define ARCH_RISCV
  #  endif
-@@ -389,7 +395,7 @@
+@@ -428,7 +434,7 @@
  #if (defined(__GNUC__) || defined(__clang__)) && \
  	(defined(ARCH_X86_64) || defined(ARCH_X86_32) || \
  	 defined(__ARM_FEATURE_UNALIGNED) || \

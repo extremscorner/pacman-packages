@@ -2,8 +2,8 @@
 
 _pkgname=libdeflate
 pkgname="ppc-${_pkgname}"
-pkgver=1.26
-pkgrel=2
+pkgver=1.27
+pkgrel=1
 pkgdesc='Heavily optimized library for DEFLATE/zlib/gzip compression and decompression.'
 arch=('any')
 url='https://github.com/ebiggers/libdeflate'
@@ -14,8 +14,8 @@ makedepends=('cmake' 'libogc2-dkp-toolchain-vars' 'patch')
 options=(!strip libtool staticlibs)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 		"${_pkgname}-${pkgver}.patch")
-sha256sums=('bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85'
-			'6050432da427837be570511b2205b265ff36567c5a7497421ee350ff1029a4bf')
+sha256sums=('ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb'
+			'2eef92600d20d428531ec56a66641f614b3a69b11328a08ec8befc02e827e52f')
 
 prepare() {
 	patch -Np 0 -i "${_pkgname}-${pkgver}.patch"
