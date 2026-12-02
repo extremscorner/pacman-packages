@@ -46,7 +46,7 @@
  __wiisocket_malloc(size_t size)
  {
 -    return __lwp_heap_allocate(&__wiisocket_heap, size);
-+    return mspace_malloc(__wiisocket_heap, size);
++    return mspace_aligned_alloc(__wiisocket_heap, 32, size);
  }
  
  void
@@ -104,3 +104,14 @@
  #include <ogc/system.h>
  #include <sys/iosupport.h>
  #include <sys/socket.h>
+--- libwiisocket-v0.1/source/wiisocket_network.c.orig	2021-02-27 21:31:52.000000000 +0000
++++ libwiisocket-v0.1/source/wiisocket_network.c	2021-02-27 21:31:52.000000000 +0000
+@@ -424,7 +424,7 @@
+         return -5;
+     }
+ 
+-    data->buf = memalign(32, 32);
++    data->buf = aligned_alloc(32, 0x20);
+     if (!data->buf) {
+         free(data);
+         return -6;
