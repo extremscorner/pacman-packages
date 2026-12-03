@@ -2,8 +2,8 @@
 
 _pkgname=xz
 pkgname=ppc-liblzma
-pkgver=5.8.4
-pkgrel=2
+pkgver=5.8.5
+pkgrel=1
 pkgdesc='A general-purpose data compression library.'
 arch=('any')
 url='https://github.com/tukaani-project/xz'
@@ -14,8 +14,8 @@ makedepends=('cmake' 'libogc2-dkp-toolchain-vars' 'patch')
 options=(!strip libtool staticlibs)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 		"${_pkgname}-${pkgver}.patch")
-sha256sums=('b6b34c52e672e810d339db14e0c10b5b6f5f67a30d8d05cdac5d8cb4d82f78d5'
-			'165504b4a518bb2998bb626d1a011bf20e2946fd242722518eb9be3dbac37787')
+sha256sums=('bb8cd43164df8cc54ed3359a66a78e8805a1fed0d40c7bac04ba89fac837c4f1'
+			'739ca5dbd55ce5c160b17d3f731443b64262f8c6fd714980cf157e8f501cff5a')
 
 prepare() {
 	patch -Np 0 -i "${_pkgname}-${pkgver}.patch"
