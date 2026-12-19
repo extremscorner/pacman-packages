@@ -1,0 +1,31 @@
+# Maintainer: Extrems <extrems@extremscorner.org>
+
+_pkgname=speex
+pkgname="ppc-lib${_pkgname}"
+pkgver=1.2.1
+pkgrel=1
+pkgdesc='A free codec for free speech.'
+arch=('any')
+url='https://www.speex.org/'
+license=('BSD-3-Clause')
+groups=('ppc-portlibs')
+depends=('devkitPPC')
+makedepends=('libogc2-dkp-toolchain-vars')
+options=(!strip libtool staticlibs)
+source=("https://ftp.osuosl.org/pub/xiph/releases/speex/${_pkgname}-${pkgver}.tar.gz")
+sha256sums=('4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea')
+
+build() {
+	cd "${srcdir}/${_pkgname}-${pkgver}"
+	source "${DEVKITPRO}/libogc2/ppcvars.sh"
+	./configure --prefix="${PORTLIBS_PREFIX}" --host=powerpc-eabi --disable-binaries
+	make
+}
+
+package() {
+	cd "${srcdir}/${_pkgname}-${pkgver}"
+	source "${DEVKITPRO}/libogc2/ppcvars.sh"
+	DESTDIR="${pkgdir}" make install
+	rm -r "${pkgdir}${PORTLIBS_PREFIX}/share/doc"
+	install -Dm 644 COPYING -t "${pkgdir}${PORTLIBS_PREFIX}/licenses/${pkgname}"
+}
