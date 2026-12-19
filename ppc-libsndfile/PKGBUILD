@@ -3,13 +3,13 @@
 _pkgname=libsndfile
 pkgname="ppc-${_pkgname}"
 pkgver=1.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc='C library for reading and writing files containing sampled sound.'
 arch=('any')
 url='https://github.com/libsndfile/libsndfile'
 license=('LGPL-2.1-or-later')
 groups=('ppc-portlibs')
-depends=('devkitPPC' 'ppc-flac' 'ppc-libogg' 'ppc-libopus' 'ppc-libvorbis')
+depends=('devkitPPC' 'ppc-flac' 'ppc-libmp3lame' 'ppc-libogg' 'ppc-libopus' 'ppc-libvorbis' 'ppc-mpg123')
 makedepends=('cmake' 'libogc2-dkp-toolchain-vars')
 options=(!strip libtool staticlibs)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
