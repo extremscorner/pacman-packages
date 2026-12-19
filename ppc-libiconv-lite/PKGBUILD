@@ -3,7 +3,7 @@
 _pkgname=libiconv
 pkgname="ppc-${_pkgname}-lite"
 pkgver=1.19
-pkgrel=4
+pkgrel=5
 pkgdesc='GNU charset conversion library.'
 arch=('any')
 url='https://www.gnu.org/software/libiconv/'
@@ -14,7 +14,7 @@ provides=("ppc-${_pkgname}")
 conflicts=("ppc-${_pkgname}")
 options=(!strip libtool staticlibs)
 source=('git+https://git.savannah.gnu.org/git/gnulib.git'
-		'git+https://git.savannah.gnu.org/git/libiconv.git#commit=a8850dc314a906b7bbe49a7c60424c7b10f57236'
+		"git+https://git.savannah.gnu.org/git/libiconv.git#tag=v${pkgver}"
 		"${_pkgname}.patch"
 		'iconv.pc.in')
 sha256sums=('SKIP'

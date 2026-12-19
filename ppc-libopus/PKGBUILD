@@ -3,7 +3,7 @@
 _pkgname=opus
 pkgname="ppc-lib${_pkgname}"
 pkgver=1.6.1
-pkgrel=4
+pkgrel=5
 pkgdesc='Codec designed for interactive speech and audio transmission over the Internet.'
 arch=('any')
 url='https://www.opus-codec.org/'
@@ -18,7 +18,7 @@ sha256sums=('6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1')
 build() {
 	cd "${srcdir}/${_pkgname}-${pkgver}"
 	source "${DEVKITPRO}/libogc2/ppcvars.sh"
-	powerpc-eabi-cmake -B build -DCMAKE_INSTALL_PREFIX="${PORTLIBS_PREFIX}" -DOPUS_CUSTOM_MODES=ON -DOPUS_FLOAT_APPROX=ON
+	powerpc-eabi-cmake -B build -DCMAKE_INSTALL_PREFIX="${PORTLIBS_PREFIX}" -DOPUS_CUSTOM_MODES=ON -DOPUS_FLOAT_APPROX=ON -DOPUS_HARDENING=OFF
 	cmake --build build
 }
 

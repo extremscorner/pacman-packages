@@ -3,7 +3,7 @@
 _pkgname=lz4
 pkgname="ppc-lib${_pkgname}"
 pkgver=1.11.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Extremely fast compression algorithm.'
 arch=('any')
 url='https://github.com/lz4/lz4'
@@ -27,8 +27,8 @@ prepare() {
 build() {
 	cd "${srcdir}/${_pkgname}-${pkgver}"
 	source "${DEVKITPRO}/libogc2/ppcvars.sh"
-	CFLAGS="${CFLAGS/-O2/-O3}"
-	CXXFLAGS="${CXXFLAGS/-O2/-O3}"
+	CFLAGS="${CFLAGS/-O2/-O3 -DNDEBUG}"
+	CXXFLAGS="${CXXFLAGS/-O2/-O3 -DNDEBUG}"
 	powerpc-eabi-cmake build/cmake -B build-cmake -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX="${PORTLIBS_PREFIX}" -DLZ4_BUILD_CLI=OFF -DLZ4_POSITION_INDEPENDENT_LIB=OFF
 	cmake --build build-cmake
 }
