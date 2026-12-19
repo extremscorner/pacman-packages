@@ -1,0 +1,31 @@
+# Maintainer: Extrems <extrems@extremscorner.org>
+
+_pkgname=speexdsp
+pkgname="ppc-${_pkgname}"
+pkgver=1.2.1
+pkgrel=1
+pkgdesc='DSP library derived from Speex.'
+arch=('any')
+url='https://www.speex.org/'
+license=('BSD-3-Clause')
+groups=('ppc-portlibs')
+depends=('devkitPPC')
+makedepends=('libogc2-dkp-toolchain-vars')
+options=(!strip libtool staticlibs)
+source=("https://ftp.osuosl.org/pub/xiph/releases/speex/${_pkgname}-${pkgver}.tar.gz")
+sha256sums=('8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d')
+
+build() {
+	cd "${srcdir}/${_pkgname}-${pkgver}"
+	source "${DEVKITPRO}/libogc2/ppcvars.sh"
+	./configure --prefix="${PORTLIBS_PREFIX}" --host=powerpc-eabi --disable-examples
+	make
+}
+
+package() {
+	cd "${srcdir}/${_pkgname}-${pkgver}"
+	source "${DEVKITPRO}/libogc2/ppcvars.sh"
+	DESTDIR="${pkgdir}" make install
+	rm -r "${pkgdir}${PORTLIBS_PREFIX}/share"
+	install -Dm 644 COPYING -t "${pkgdir}${PORTLIBS_PREFIX}/licenses/${pkgname}"
+}
