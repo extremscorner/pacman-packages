@@ -2,7 +2,7 @@
 
 _pkgname=SDL_mixer
 pkgname="libogc2-${_pkgname,,}"
-pkgver=1.2.12.r191.g1640765
+pkgver=1.2.12.r193.g7154cc1
 pkgrel=1
 pkgdesc='A simple multi-channel audio mixer.'
 arch=('any')
@@ -12,9 +12,9 @@ groups=('gamecube-portlibs' 'gamecube-sdl-libs' 'wii-portlibs' 'wii-sdl-libs')
 depends=('devkitPPC' 'libogc2-sdl' 'ppc-flac' 'ppc-libmikmod' 'ppc-libvorbis' 'ppc-mpg123')
 makedepends=('git' 'libogc2-dkp-toolchain-vars')
 options=(!strip libtool staticlibs)
-source=("git+${url}.git#commit=16407659fd7a3af53171d6561fd7681593591509"
+source=("git+${url}.git#commit=7154cc1da7ba5d9793dc8b0c2555a5ae39dc7992"
 		"${_pkgname}.patch")
-sha256sums=('7100ef760ffcbd738233e8282e973b621fc68cdd2a2e573113e08729c4754e4c'
+sha256sums=('12d8a58a0e42b5a09e5c95969d6fa008af1095d74a00db139ada1db4d0274ef1'
 			'3d15bab46ff0b575f2a54ec133f42923865c39b4c53b3f8d0e0650db3d1ffc82')
 
 prepare() {
