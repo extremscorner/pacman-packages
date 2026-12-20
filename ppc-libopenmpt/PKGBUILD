@@ -2,7 +2,7 @@
 
 _pkgname=libopenmpt
 pkgname="ppc-${_pkgname}"
-pkgver=0.8.10
+pkgver=0.8.11
 pkgrel=1
 pkgdesc='A library to render tracker music to a PCM audio stream.'
 arch=('any')
@@ -13,7 +13,7 @@ depends=('devkitPPC' 'ppc-libogg' 'ppc-libvorbis' 'ppc-mpg123' 'ppc-zlib')
 makedepends=('libogc2-dkp-toolchain-vars')
 options=(!strip libtool staticlibs)
 source=("https://lib.openmpt.org/files/libopenmpt/src/${_pkgname}-${pkgver}+release.autotools.tar.gz")
-sha256sums=('976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2')
+sha256sums=('8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724')
 
 build() {
 	cd "${srcdir}/${_pkgname}-${pkgver}+release.autotools"
