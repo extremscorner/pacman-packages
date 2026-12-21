@@ -2,8 +2,8 @@
 
 _pkgname=libsodium
 pkgname="ppc-${_pkgname}"
-pkgver=1.0.22
-pkgrel=3
+pkgver=1.0.23
+pkgrel=1
 pkgdesc='A modern, portable, easy to use crypto library.'
 arch=('any')
 url='https://libsodium.org/'
@@ -13,7 +13,12 @@ depends=('devkitPPC')
 makedepends=('libogc2-dkp-toolchain-vars')
 options=(!strip libtool staticlibs)
 source=("https://download.libsodium.org/libsodium/releases/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349')
+noextract=("${_pkgname}-${pkgver}.tar.gz")
+sha256sums=('3d2f0e57f91774f36cc4d71d698a8f5c585ba7f94fe0ecf721cb82e4d6a11a86')
+
+prepare() {
+	tar -xf "${_pkgname}-${pkgver}.tar.gz" --one-top-level --strip-components=1
+}
 
 build() {
 	cd "${srcdir}/${_pkgname}-${pkgver}"
