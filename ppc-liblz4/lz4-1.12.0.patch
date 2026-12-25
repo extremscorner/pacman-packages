@@ -1,0 +1,15 @@
+--- lz4-1.12.0/lib/xxhash.h.orig	2026-12-24 23:56:41.000000000 +0000
++++ lz4-1.12.0/lib/xxhash.h	2026-12-24 23:56:41.000000000 +0000
+@@ -685,9 +685,9 @@
+ #endif
+ 
+ #ifndef XXH_FORCE_ALIGN_CHECK
+-#  if XXH_SIZE_OPT >= 1 || \
+-      defined(__i386)  || defined(__x86_64__) || defined(__aarch64__) || defined(__ARM_FEATURE_UNALIGNED) \
+-   || defined(_M_IX86) || defined(_M_X64)     || defined(_M_ARM64)    || defined(_M_ARM)
++#  if XXH_SIZE_OPT >= 1 \
++   || defined(__i386)  || defined(__x86_64__) || defined(__aarch64__) || defined(__ARM_FEATURE_UNALIGNED) || defined(__PPC__) \
++   || defined(_M_IX86) || defined(_M_X64)     || defined(_M_ARM64)    || defined(_M_ARM)                  || defined(_M_PPC)
+ #    define XXH_FORCE_ALIGN_CHECK 0
+ #  else
+ #    define XXH_FORCE_ALIGN_CHECK 1
